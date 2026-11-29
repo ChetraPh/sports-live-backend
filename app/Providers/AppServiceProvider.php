@@ -3,20 +3,24 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Services\SportsApi\SportsApiManager;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(
+            SportsApiManager::class,
+            function ($app) {
+                $manager = new SportsApiManager();
+
+                $manager->registerDefaults();
+
+                return $manager;
+            }
+        );
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //

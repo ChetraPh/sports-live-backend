@@ -8,9 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
+    | as Resend, Postmark, AWS, and more.
     |
     */
 
@@ -33,6 +31,20 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Sports API
+    |--------------------------------------------------------------------------
+    */
+
+    'sports_api' => [
+        'key' => env('SPORTS_API_KEY'),
+        'base_url' => env(
+            'SPORTS_API_BASE_URL',
+            'https://v3.football.api-sports.io'
+        ),
     ],
 
 ];

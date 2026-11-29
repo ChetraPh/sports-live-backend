@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ApiRequestLog extends Model
 {
+    protected $table = 'api_requests_logs';
+
     protected $fillable = [
         'api_provider_id',
         'api_sync_log_id',
